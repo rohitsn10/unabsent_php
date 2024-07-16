@@ -1,0 +1,55 @@
+# Node.js
+node_modules/
+dist/
+
+# Java
+*.class
+*.jar
+
+# Python
+*.pyc
+__pycache__/
+
+# Logs
+*.log
+
+# JetBrains IDE
+.idea/
+
+# Unit test reports
+TEST*.xml
+
+# MacOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Applications
+*.app
+*.exe
+*.war
+
+# Media files
+*.mp4
+*.tiff
+*.avi
+*.flv
+*.mov
+*.wmv
+
+# Application cache
+application/cache/*
+assets/data/outgoing/*
+
+assets/upload/users/*
+!assets/upload/users/.gitkeep
+!assets/upload/users/index.html
+
+assets/upload/aadhaar_card/*
+!assets/upload/aadhaar_card/.gitkeep
+!assets/upload/aadhaar_card/index.html
+
+assets/upload/api_reports/*
+!assets/upload/api_reports/.gitkeep
+!assets/upload/api_reports/index.html

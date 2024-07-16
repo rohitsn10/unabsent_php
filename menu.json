@@ -1,0 +1,179 @@
+{
+  "device_management": {
+    "icon": "<i class='icon-globe'></i>",
+    "device": {
+      "controller": "device",
+      "method": "index",
+      "permission": "create"
+    },
+    "device_health": {
+      "controller": "device_health",
+      "method": "index",
+      "permission": "create"
+    }
+  },
+  "role_permission": {
+    "icon": "<i class='icon-lock'></i>",
+    "menu": {
+      "controller": "menu",
+      "method": "index"
+    },
+    "role": {
+      "controller": "role",
+      "method": "index"
+    }
+  },
+  "contractors_management": {
+    "icon": "<i class='icon-people'></i>",
+    "sub_contractors": {
+      "controller": "sub_contractors",
+      "method": "index"
+    }
+  },
+  "user_management": {
+    "icon": "<i class='icon-people'></i>",
+    "main_contractor": {
+      "controller": "main_contractor",
+      "method": "index"
+    },
+    "admin": {
+      "controller": "admin",
+      "method": "index"
+    },
+    "users": {
+      "controller": "users",
+      "method": "index"
+    }
+  },
+  "jobsite_management": {
+    "icon": "<i class='icon-globe'></i>",
+    "jobsite_stage": {
+      "controller": "jobsite_stage",
+      "method": "index",
+      "permission": "create"
+    },
+    "jobsite": {
+      "controller": "jobsite",
+      "method": "index",
+      "permission": "create"
+    }
+  },
+  "area_management": {
+    "icon": "<i class='icon-globe'></i>",
+    "area": {
+      "controller": "area",
+      "method": "index",
+      "permission": "create"
+    }
+  },
+  "alerts_management": {
+    "icon": "<i class='icon-globe'></i>",
+    "alert_type": {
+      "controller": "alert_type",
+      "method": "index",
+      "permission": "create"
+    },
+    "alerts": {
+      "controller": "alerts",
+      "method": "index",
+      "permission": "create"
+    }
+  },
+  "tracking_management": {
+    "icon": "<i class='icon-globe'></i>",
+    "tracking": {
+      "controller": "tracking",
+      "method": "index",
+      "permission": "create"
+    },
+    "tracking_log": {
+      "controller": "tracking_log",
+      "method": "index",
+      "permission": "create"
+    }
+  },
+  "notification": {
+    "icon": "<i class='icon-docs'></i>",
+    "notification_log": {
+      "controller": "notification_log",
+      "method": "index",
+      "permission": "create"
+    }
+  },
+  "reports": {
+    "icon": "<i class='icon-docs'></i>",
+    "main_contractor_reports": {
+      "controller": "main_contractor_reports",
+      "method": "index",
+      "permission": "create"
+    },
+    "contractor_reports": {
+      "controller": "contractor_reports",
+      "method": "index",
+      "permission": "create"
+    },
+    "users_reports": {
+      "controller": "users_reports",
+      "method": "index",
+      "permission": "create"
+    },
+    "working_hours_reports": {
+      "controller": "working_hours_reports",
+      "method": "index",
+      "permission": "create"
+    },
+    "jobsite_user_reports": {
+      "controller": "jobsite_user_reports",
+      "method": "index",
+      "permission": "create"
+    },
+    "device_reports": {
+      "controller": "device_reports",
+      "method": "index",
+      "permission": "create"
+    },
+    "jobsite_reports": {
+      "controller": "jobsite_reports",
+      "method": "index",
+      "permission": "create"
+    },
+    "subcontractor_wise_attendance_reports": {
+      "controller": "subcontractor_wise_attendance_reports",
+      "method": "index",
+      "permission": "create"
+    },
+    "jobsite_wise_attendance_reports": {
+      "controller": "jobsite_wise_attendance_reports",
+      "method": "index",
+      "permission": "create"
+    }
+  },
+  "master": {
+    "icon": "<i class='icon-globe'></i>",
+    "static_pages": {
+      "controller": "static_pages",
+      "method": "index",
+      "permission": "create"
+    },
+    "system_emails": {
+      "controller": "system_emails",
+      "method": "index",
+      "permission": "create"
+    },
+    "country": {
+      "controller": "country",
+      "method": "index",
+      "permission": "create"
+    },
+    "state": {
+      "controller": "state",
+      "method": "index",
+      "permission": "create"
+    },
+    "city": {
+      "controller": "city",
+      "method": "index",
+      "permission": "create"
+    }
+  }
+}
