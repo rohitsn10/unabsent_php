@@ -33,7 +33,7 @@ class Contractorlist_model extends CI_model
         $this->db->join('role_master rm', 'rm.iRoleId = um.iRoleId');
         $this->db->where('rm.vRoleCode', 'sub_contractor');
         if ($user_role == 'main_contractor') {
-            $this->db->where('um.iAddedBy', $user_id);
+            $this->db->where('um.iAdminId', $user_id);
         } elseif ($user_role == 'admin') {
             $this->db->where('um.iAdminId', $admin_id);
         } elseif ($user_role == 'supervisor') {
