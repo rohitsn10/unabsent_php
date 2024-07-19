@@ -36,14 +36,15 @@ class Addalert_model extends CI_model
     }
 
     //  Get users associated with a jobsite.
-    public function get_users($jobsite_id)
+    public function get_users($jobsite_id, $user_id)
     {
         $this->db->select('um.iUserId,um.eDeviceType, um.tDeviceToken, um.iDeviceId,um.vDeviceName,j.iJobsiteId');
         $this->db->from('jobsite j');
-        $this->db->join('user_master um', 'FIND_IN_SET(um.iUserId, j.iAdminId) OR FIND_IN_SET(um.iUserId, j.vSupervisor) OR FIND_IN_SET(um.iUserId, j.vWorker)OR FIND_IN_SET(um.iUserId, j.vSubContractor)', 'left');
         $this->db->where_in('j.iJobsiteId', $jobsite_id);
+        $this->db->join('user_master um', 'FIND_IN_SET(um.iUserId, j.iAdminId) OR FIND_IN_SET(um.iUserId, j.iAddedBy) OR FIND_IN_SET(um.iUserId, j.vSupervisor) OR FIND_IN_SET(um.iUserId, j.vWorker)OR FIND_IN_SET(um.iUserId, j.vSubContractor)', 'left');
         $this->db->group_by("um.iUserId");
         $this->db->where('um.iRecDeleted <> 1');
+        $this->db->where_not_in('um.iUserId', $user_id);
         $query = $this->db->get();
         return $query->result_array();
     }

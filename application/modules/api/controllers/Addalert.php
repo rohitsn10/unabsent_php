@@ -64,7 +64,7 @@ class Addalert extends MX_Controller
             ];
 
             $alertId = $this->addalert_model->add_alert($data);
-            $users = $this->addalert_model->get_users($jobsite_id);
+            $users = $this->addalert_model->get_users($jobsite_id,$user_id);
 
             foreach ($users as $user) {
 

@@ -66,12 +66,13 @@ class Update_profile_image extends MX_Controller
                 }
             }
 
-
             $this->update_profile_image_model->update($user_id, $profile);
+            $image_url = get_image('users', $imageFileName, '', 'url');
 
             $response = [
                 'status' => 'success',
-                'message' => 'Profile image updated successfully'
+                'message' => 'Profile image updated successfully',
+                'imageUrl' => $image_url
             ];
         } catch (Exception $e) {
             $response = [
