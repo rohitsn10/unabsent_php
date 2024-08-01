@@ -185,7 +185,6 @@ class Jobsite extends MX_Controller
             'vPhoneCode'    => isset($this->params_arr['vPhoneCode']) ? $this->params_arr['vPhoneCode'] : '',
             'iAddedBy'      => isset($this->params_arr['iAddedBy']) ? $this->params_arr['iAddedBy'] : '',
             'iAdminId'      => isset($this->params_arr['iAdminId']) ? $this->params_arr['iAdminId'] : '',
-            'iLocationId'      => isset($this->params_arr['iLocationId']) ? $this->params_arr['iLocationId'] : '',
         ];
 
         $response = [];
@@ -276,21 +275,6 @@ class Jobsite extends MX_Controller
         echo json_encode($formattedList);
         exit;
     }
-
-     // To get location 
-     public function getlocation($iLocationId)
-     {
-         $list = $this->jobsite_model->getlocation($this->params_arr);
-         $formattedList = array_map(function ($item) use ($iLocationId) {
-             $selected = ($iLocationId == $item['iLocationId']);
- 
-             return ['id' => $item['iLocationId'], 'text' => $item['vLocationName'], 'selected' => $selected];
-         }, $list);
- 
-         header('Content-Type: application/json');
-         echo json_encode($formattedList);
-         exit;
-     }
     // Retrieves the list of subcontractors and formats it for JSON response.
     public function get_subcontractor()
     {

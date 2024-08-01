@@ -3,32 +3,34 @@
         <div class="card" style="margin-bottom: 20px;">
             <div id="filter-header" class="card-header collapsed text-light" data-toggle="collapse" data-target="#filterCollapse">
                 Filter Option
+                <!-- <i class="icon-arrow-down pull-right"></i> -->
             </div>
-            <form name="filter_form" id="filter_form">
-                <div class="card-body">
-                    <div class="col-md-3">
-                        <div class="form-group">
-                            <label class="form-label">Filter by location</label>
-                            <select class="form-control" name="iLocationId" id="iLocationId">
-                                <option value="">Select Location</option>
-                                <?php foreach ($filter_arr as $key => $value) { ?>
-                                    <option value="<?= $key ?>" <?= (isset($filterData['iLocationId']) && $filterData['iLocationId'] == $key) ? 'selected' : '' ?>>
-                                        <?= $value ?>
-                                    </option>
-                                <?php } ?>
-                            </select>
+            <!-- <div id="filterCollapse" class="collapse"> -->
+                <form name="filter_form" id="filter_form">
+                    <div class="card-body">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label class="form-label">Filter by range</label>
+                                <select class="form-control" name="range">
+                                    <option value="">Select a Range</option>
+                                    <?php foreach ($filter_arr as $key => $value) { ?>
+                                        <option value="<?= $key ?>" <?= (isset($filterData['range']) && $filterData['range'] == $key) ? 'selected' : '' ?>>
+                                            <?= $value ?>
+                                        </option>
+                                    <?php } ?>
+                                </select>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="card-footer">
-                    <button type="submit" class="btn btn-primary" id="submit_filter">Submit</button>
-                    <button type="button" class="btn btn-info" id="clear_filter">Clear All</button>
-                </div>
-            </form>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-primary" id="submit_filter">Submit</button>
+                        <button type="button" class="btn btn-info" id="clear_filter">Clear All</button>
+                    </div>
+                </form>
+            <!-- </div> -->
         </div>
     </div>
 </div>
-
 
 <div class="row">
     <div class="col-lg-12">

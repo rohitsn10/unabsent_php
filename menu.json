@@ -146,11 +146,6 @@
       "controller": "jobsite_wise_attendance_reports",
       "method": "index",
       "permission": "create"
-    },
-    "usage_reports": {
-      "controller": "usage_reports",
-      "method": "index",
-      "permission": "create"
     }
   },
   "master": {
@@ -177,14 +172,6 @@
     },
     "city": {
       "controller": "city",
-      "method": "index",
-      "permission": "create"
-    }
-  },
-  "location": {
-    "icon": "<i class='icon-globe'></i>",
-    "location": {
-      "controller": "location",
       "method": "index",
       "permission": "create"
     }

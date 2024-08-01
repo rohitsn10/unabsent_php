@@ -54,9 +54,4 @@ $HmvcMenu["reports"] = array(
         "method" => "index",
         "permission" => "create"
     ),
-    "usage_reports" => array(
-        "controller" => "usage_reports",
-        "method" => "index",
-        "permission" => "create"
-    ),
 );

@@ -94,7 +94,6 @@ $config['DEVICE_CODE_PREFIX'] = 'DVN';
 $config['BLOOD_GROUP'] = ['A+','A-','B+','B-','AB+','AB-','O+','O-'];
 $config['RECORD_PER_PAGE'] = '25';
 
-$config['TRANSACTION_ID_PREFIX'] = 'UA-';
 
 $config['PAYMENT_MODE'] = 'test'; // live
 $config['STRIPE_SECRET_KEY_LIVE'] = ''; // key for live data

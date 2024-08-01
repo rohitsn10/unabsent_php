@@ -100,8 +100,8 @@ function initializeDataTableExpandedRow(id, ajaxUrl, exportUrl, columns, lengthM
         destroy: true,
         lengthMenu: lengthMenu,
         pageLength: pageLength,
-        drawCallback: function (settings) {},
-        initComplete: function () {},
+        drawCallback: function (settings) { },
+        initComplete: function () { },
         columnDefs: [
             {
                 target: 1,
@@ -135,7 +135,6 @@ function initializeDataTableExpandedRow(id, ajaxUrl, exportUrl, columns, lengthM
     });
 }
 
-
 function formatExpandedRow(embeddedAjaxUrl, sub_columns, htmldata, data, subTableID) {
     var container = $('<div>').html(htmldata);
     $('body').append(container);
@@ -143,7 +142,6 @@ function formatExpandedRow(embeddedAjaxUrl, sub_columns, htmldata, data, subTabl
     var embeddedTable = expandedTable.DataTable({
         processing: true,
         order: [],
-        dom : 'rt',
         serverSide: true,
         columns: sub_columns,
         ajax: {
@@ -152,15 +150,14 @@ function formatExpandedRow(embeddedAjaxUrl, sub_columns, htmldata, data, subTabl
             data: {}
         },
         destroy: true,
-        drawCallback: function (settings) {},
-        initComplete: function () {},
+        drawCallback: function (settings) { },
+        initComplete: function () { },
     });
 
     $('.dataTables_processing ').hide();
 
     return container;
 }
-
 
 function initializeDataTablePrint(id, ajaxUrl, exportUrl, columns, lengthMenu, pageLength) {
     dataTable = $(id).DataTable({

@@ -17,13 +17,6 @@
                     <input type="hidden" name="vSupervisorData" id="vSupervisorData" value="" />
                     <input type="hidden" name="vWorkerData" id="vWorkerData" value="" />
 
-                    <div class="form-group">
-                        <label for="iLocationId" class="form-label">Select Location<span style="color:red;">*</span> </label>
-                        <select name="iLocationId" id="iLocationId" class="form-control">
-                            <option></option>
-                        </select>
-                    </div>
-
 
                     <div class="form-group">
                         <label for="vJobSiteName" class="form-label">Jobsite Name <span style="color:red;">*</span> </label>
@@ -144,9 +137,6 @@
         list_url = "<?= base_url('jobsite_management/jobsite/') ?>";
         jobsite_code_check_url = "<?= base_url('jobsite_management/jobsite/jobsiteCode_check/') . (isset($data['iJobsiteId']) ? $this->general->encrypt($data['iJobsiteId']) : 0); ?>";
 
-        location_url = "<?= base_url('jobsite_management/jobsite/getlocation/') . (isset($data['iLocationId']) ? $data['iLocationId'] : '0') ?>";
-        initializeLazySelect2("#iLocationId", location_url, "Please select the location");
-
         sub_contractor_url = "<?= base_url('jobsite_management/jobsite/get_subcontractor?subcontractor_id=') . (isset($data['vSubContractor']) ? $data['vSubContractor'] : '0') ?>";
         initializeLazySelect2("#vSubContractor", sub_contractor_url, "Please select the subcontractor");
 
@@ -172,9 +162,6 @@
 
         $("#add_update_form").validate({
             rules: {
-                iLocationId: {
-                    required: true,
-                },
                 vJobSiteName: {
                     required: true,
                 },
@@ -205,9 +192,6 @@
                 },
             },
             messages: {
-                iLocationId: {
-                    required: "Please select the location",
-                },
                 vJobSiteName: {
                     required: "Jobsite name is required",
                 },

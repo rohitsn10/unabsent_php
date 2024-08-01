@@ -698,42 +698,4 @@ class General
 
         $this->CI->db->insert('password_log', $password_data);
     }
-
-    /* to generate a transaction id */
-    public function generate_invoice_transaction_id()
-    {
-        // Generate a random ID between 000111 and 999999
-        $id = rand(111, 999999);
-        $id = str_pad($id, 6, '0', STR_PAD_LEFT);
-
-        // Prefix the transaction ID
-        $transaction_id = $this->CI->config->item('TRANSACTION_ID_PREFIX') . $id;
-
-        // Check if the generated ID already exists in the database
-        $this->CI->db->select('vTransactionId');
-        $this->CI->db->from('billing_master');
-        $this->CI->db->where('vTransactionId', $transaction_id);
-        $query = $this->CI->db->get();
-
-        // If the ID exists, recursively generate a new one
-        if ($query->num_rows() > 0) {
-            return $this->generate_invoice_transaction_id();
-        }
-
-        // Return the unique transaction ID
-        return $transaction_id;
-    }
-
-    public function calculate_days_between_dates($startDate, $endDate)
-    {
-        // Create DateTime objects from the given dates
-        $start = new DateTime($startDate);
-        $end = new DateTime($endDate);
-
-        // Calculate the difference between the two dates
-        $interval = $start->diff($end);
-
-        // Return the number of days
-        return $interval->days;
-    }
 }
