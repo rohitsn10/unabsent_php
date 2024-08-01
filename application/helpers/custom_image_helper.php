@@ -98,6 +98,11 @@ if (!function_exists('upload_image')) {
 
             $config['max_size'] = 2048; // 2Mb
 
+            if ($_FILES[$inputName]['size'] > $config['max_size']) {
+                throw new Exception('Please upload a file smaller than 2MB.');
+            }
+
+
             $CI->load->library('upload');
             $CI->upload->initialize($config);
 
