@@ -18,6 +18,7 @@ class Jobsite_model extends CI_Model
         $this->table = 'jobsite j';
         $this->columns = [
             'j.iJobsiteId',
+            'j.iLocationId',
             'j.iJobStatusId',
             'j.vJobSiteName',
             'j.tJobAddress',
@@ -238,7 +239,7 @@ class Jobsite_model extends CI_Model
      */
     public function get_data($id)
     {
-        $this->db->select('j.iJobsiteId,j.iJobStatusId,j.vJobSiteName,j.tJobAddress,j.vSupervisor,j.vWorker,j.vJobsiteCode,j.vContact,j.eStatus,j.iRecDeleted, j.dtAddedDate,j.iAddedBy,GROUP_CONCAT(DISTINCT um.vFullName) as supervisor,GROUP_CONCAT(DISTINCT um1.vFullName) as worker,js.vJobName,j.vSubContractor,GROUP_CONCAT(DISTINCT um2.vFullName) as sub_contractor');
+        $this->db->select('j.iLocationId,j.iJobsiteId,j.iJobStatusId,j.vJobSiteName,j.tJobAddress,j.vSupervisor,j.vWorker,j.vJobsiteCode,j.vContact,j.eStatus,j.iRecDeleted, j.dtAddedDate,j.iAddedBy,GROUP_CONCAT(DISTINCT um.vFullName) as supervisor,GROUP_CONCAT(DISTINCT um1.vFullName) as worker,js.vJobName,j.vSubContractor,GROUP_CONCAT(DISTINCT um2.vFullName) as sub_contractor');
         $this->db->where('j.iJobsiteId', $id);
         $this->db->where('j.iRecDeleted <> 1');
         $this->db->from('jobsite j');
@@ -397,6 +398,22 @@ class Jobsite_model extends CI_Model
         $this->db->where('j.iJobsiteId', $iJobsiteId);
         $this->db->where('j.iRecDeleted <> 1');
         $this->db->where('um.iRecDeleted <> 1');
+        $query = $this->db->get();
+        return $query->result_array();
+    }
+
+
+    public function getlocation($searh_arr = [])
+    {
+        $this->db->select('iLocationId,vLocationName');
+        $this->db->from('location');
+        $this->db->where('iRecDeleted <> 1');
+        $this->db->where('eStatus', 'active');
+        $this->db->where('iAddedBy', $this->session->userdata('iUserId'));
+        
+        if (isset($searh_arr['q']) && !empty($searh_arr['q'])) {
+            $this->db->like("vLocationName", $searh_arr['q'], "both");
+        }
         $query = $this->db->get();
         return $query->result_array();
     }

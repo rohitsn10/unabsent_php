@@ -15,7 +15,7 @@ class Attendance_reports extends MX_Controller
         $this->module = 'reports';
         $this->list_config = $this->attendance_reports_model->get_list_config();
 
-        // $this->permission->check_label($this->router->class)->redirect();
+        $this->permission->check_label($this->router->class)->redirect();
         if (!$this->session->userdata('isLogIn'))
             redirect('login');
     }
