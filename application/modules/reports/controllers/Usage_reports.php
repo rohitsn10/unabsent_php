@@ -90,7 +90,7 @@ class Usage_reports extends MX_Controller
             $invoice_exists = $this->usage_reports_model->check_existing_invoice($usage_reports->iUserId, $startDate, $endDate, $dates);
 
             $action_button = $invoice_exists ?
-                '<span class="btn btn-success" onclick="openFancyBox(\'' . $view_invoice_url . '\', \'50%\', \'750px\')" data-id = "" title="View Invoice">View Invoice</button>' :
+                '<span class="btn btn-success" onclick="openFancyBox(\'' . $view_invoice_url . '\', \'50%\', \'640px\')" data-id = "" title="View Invoice">View Invoice</button>' :
                 '<span class="btn btn-primary" onclick="openFancyBox(\'' . $invoice_url . '\', \'50%\', \'600px\')" data-id="' . $this->general->encrypt($usage_reports->iUserId) . '/' . $usage_reports->avg_attendance . '" title="Generate Invoice">Generate Invoice</button>';
 
             $row = [

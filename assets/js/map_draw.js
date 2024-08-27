@@ -41,7 +41,7 @@ function success(position = null) {
 }
 
 function fail() {
-    alert("Something went wrong !!");
+    alert("Please grant location permission to add jobsite location");
 }
 
 $('#save_map').click(function () {
