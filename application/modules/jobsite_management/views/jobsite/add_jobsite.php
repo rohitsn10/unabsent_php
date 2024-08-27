@@ -63,7 +63,7 @@
                     </div>
 
                     <div class="form-group" id="vSupervisor_div">
-                        <label for="vSupervisor" class="form-label">Select Supervisor </label> 
+                        <label for="vSupervisor" class="form-label">Select Supervisor </label>
                         <select name="vSupervisor[]" id="vSupervisor" class="form-control" multiple="multiple" disabled> </select>
                     </div>
 
@@ -134,7 +134,22 @@
 
 <script>
     function openpopup() {
-        $('#jobsiteaddress').modal('show');
+        // Check if geolocation is supported
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                function(position) { // Success callback
+                    // If location is obtained, open the modal
+                    $('#jobsiteaddress').modal('show');
+                },
+                function(error) { // Failure callback
+                    // Handle the error, e.g., permission denied, etc.
+                    alert("Please grant location permission to add jobsite location.");
+                }
+            );
+        } else {
+            // Browser does not support geolocation
+            alert("Sorry, your browser does not support geolocation services.");
+        }
     }
 
     var tJobAddress = $('#tJobAddress').val();
