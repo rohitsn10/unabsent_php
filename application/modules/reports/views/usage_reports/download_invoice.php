@@ -31,8 +31,8 @@
         }
 
         .header img {
-            width: 182px;
-            height: 167px;
+            width: 255px;
+            height: 67px;
             margin-right: 10px;
         }
 
