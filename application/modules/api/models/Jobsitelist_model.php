@@ -28,9 +28,10 @@ class Jobsitelist_model extends CI_model
     // Get the jobsites based on the user's role and ID.
     public function get_jobsite($user_id, $user_role, $admin_id, $limit, $offset)
     {
-        $this->db->select('j.iJobsiteId, j.vJobsiteName, j.vJobsiteCode,js.vJobName as jobstatus,j.tJobAddress');
+        $this->db->select('j.iJobsiteId, j.vJobsiteName, j.vJobsiteCode,js.vJobName as jobstatus,j.tJobAddress,l.vLocationName');
         $this->db->from('jobsite j');
         $this->db->join('job_status js', 'js.iJobStatusId = j.iJobStatusId');
+        $this->db->join('location l','l.iLocationId = j.iLocationId','left');
         if ($user_role == 'supervisor') {
             $this->db->where("FIND_IN_SET('$user_id', j.vSupervisor)");
         } elseif ($user_role == 'sub_contractor') {

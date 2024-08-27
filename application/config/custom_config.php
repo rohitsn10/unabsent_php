@@ -66,7 +66,7 @@ $config['MAIL_NEWLINE'] = "\r\n";
 
 $config['SENDER_NAME'] = 'UnAbsent';
 $config['SENDER_MAIL'] = 'support@n10tech.com';
-$config['EMAIL_ADMIN'] = 'gaurav.d@n10tech.com';
+$config['EMAIL_ADMIN'] = 'support@n10tech.com';
 
 $config['MONTH_MASTER'] = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 $config['WEEK_MASTER'] = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
@@ -94,6 +94,7 @@ $config['DEVICE_CODE_PREFIX'] = 'DVN';
 $config['BLOOD_GROUP'] = ['A+','A-','B+','B-','AB+','AB-','O+','O-'];
 $config['RECORD_PER_PAGE'] = '25';
 
+$config['TRANSACTION_ID_PREFIX'] = 'UA-';
 
 $config['PAYMENT_MODE'] = 'test'; // live
 $config['STRIPE_SECRET_KEY_LIVE'] = ''; // key for live data
