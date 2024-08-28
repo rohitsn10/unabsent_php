@@ -542,6 +542,6 @@ $config['proxy_ips'] = '';
 |
 */
 
-$config['maintenance_mode'] = FALSE;
+$config['maintenance_mode'] = TRUE;
 
 // include "custom_config.php";
