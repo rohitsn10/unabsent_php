@@ -1,3 +1,9 @@
+<style>
+    .exportbtn {
+        display: none;
+    }
+</style>
+
 <div class="row">
     <div class="col-lg-12">
         <div class="card">
@@ -31,5 +37,4 @@
         columns = <?php echo $list_config ?>;
         initializeDataTable('#location', ajaxUrl, exportUrl, columns, lengthMenu, pageLength);
     });
-
 </script>
