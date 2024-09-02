@@ -121,54 +121,57 @@ class Usage_reports_model extends CI_Model
      */
     private function _get_datatables_query($requestData)
     {
+        // Fetch filter data from session
         $filterData = $this->session->userdata('usage_reports');
+
+        // Define the current month and year
         $current_month = date('m');
         $current_year = date('Y');
         $first_day_of_month = "$current_year-$current_month-01";
         $last_day_of_month = date("Y-m-t", strtotime($first_day_of_month));
 
         // Prepare subqueries
-        $subquery_avg_attendance = '
+        $subquery_avg_attendance = "
         (SELECT COUNT(a.iAttendanceId)
         FROM attendance a
         LEFT JOIN jobsite j2 ON FIND_IN_SET(a.iUserId, j2.vSupervisor) > 0 
         OR FIND_IN_SET(a.iUserId, j2.vWorker) > 0
         WHERE a.iUserId IN (
-        SELECT um.iUserId
-        FROM user_master um
-        LEFT JOIN jobsite j ON FIND_IN_SET(um.iUserId, j.vSupervisor) > 0 
-        OR FIND_IN_SET(um.iUserId, j.vWorker) > 0
-        LEFT JOIN role_master rm1 ON rm1.iRoleId = um.iRoleId
-        WHERE rm1.vRoleCode IN ("supervisor", "worker")
-        AND um.iAddedBy = u.iUserId
-        AND j.iAdminId = u.iUserId
-        AND um.iRecDeleted <> 1)';
+            SELECT um.iUserId
+            FROM user_master um
+            LEFT JOIN jobsite j ON FIND_IN_SET(um.iUserId, j.vSupervisor) > 0 
+            OR FIND_IN_SET(um.iUserId, j.vWorker) > 0
+            LEFT JOIN role_master rm1 ON rm1.iRoleId = um.iRoleId
+            WHERE rm1.vRoleCode IN ('supervisor', 'worker')
+            AND um.iAddedBy = u.iUserId
+            AND j.iAdminId = u.iUserId
+            AND um.iRecDeleted <> 1
+        )";
 
-        $subquery_jobsite_count = '
+        $subquery_jobsite_count = "
         (SELECT COUNT(j.iJobsiteId) 
-         FROM jobsite j 
-         LEFT JOIN location l ON l.iAddedBy = u.iUserId
-         WHERE j.iAdminId = u.iUserId
-         AND j.iRecDeleted <> 1
-         AND j.iLocationId = l.iLocationId';
+        FROM jobsite j 
+        LEFT JOIN location l ON l.iAddedBy = u.iUserId
+        WHERE j.iAdminId = u.iUserId
+        AND j.iRecDeleted <> 1
+        AND j.iLocationId = l.iLocationId";
 
-        $subquery_users_count = '
+        $subquery_users_count = "
         (SELECT COUNT(DISTINCT um1.iUserId)
         FROM jobsite j1
         LEFT JOIN user_master um1 ON FIND_IN_SET(um1.iUserId, j1.vSupervisor) > 0 
         OR FIND_IN_SET(um1.iUserId, j1.vWorker) > 0
         LEFT JOIN role_master rm1 ON rm1.iRoleId = um1.iRoleId
-        WHERE rm1.vRoleCode IN ("supervisor", "worker")
+        WHERE rm1.vRoleCode IN ('supervisor', 'worker')
         AND um1.iRecDeleted <> 1
         AND um1.iAdminId = u.iUserId
-        AND j1.iAdminId = u.iUserId';
+        AND j1.iAdminId = u.iUserId";
 
         // Apply filters if present
         if (!empty($filterData)) {
-
-            if(isset($filterData['iUserId']) && !empty($filterData['iUserId'])){
+            if (isset($filterData['iUserId']) && !empty($filterData['iUserId'])) {
                 $user_id = $filterData['iUserId'];
-                $this->db->where('u.iUserId',$user_id);
+                $this->db->where('u.iUserId', $user_id);
             }
 
             if (isset($filterData['iLocationId']) && !empty($filterData['iLocationId'])) {
@@ -180,14 +183,15 @@ class Usage_reports_model extends CI_Model
                 $subquery_avg_attendance .= ' AND j2.iLocationId = ' . $this->db->escape($location_id);
             }
 
-            if (isset($filterData['startDate']) && !empty($filterData['startDate']) && isset($filterData['endDate']) && !empty($filterData['endDate'])) {
+            if (isset($filterData['startDate']) && !empty($filterData['startDate'])) {
                 $subquery_avg_attendance .= ' AND DATE(a.dInDate) >= ' . $this->db->escape($filterData['startDate']);
+            }
+
+            if (isset($filterData['endDate']) && !empty($filterData['endDate'])) {
                 $subquery_avg_attendance .= ' AND DATE(a.dInDate) <= ' . $this->db->escape($filterData['endDate']);
-            } elseif (isset($filterData['startDate']) && !empty($filterData['startDate'])) {
-                $subquery_avg_attendance .= ' AND DATE(a.dInDate) >= ' . $this->db->escape($filterData['startDate']);
-            } elseif (isset($filterData['endDate']) && !empty($filterData['endDate'])) {
-                $subquery_avg_attendance .= ' AND DATE(a.dInDate) <= ' . $this->db->escape($filterData['endDate']);
-            } else {
+            }
+
+            if (empty($filterData['startDate']) && empty($filterData['endDate'])) {
                 $subquery_avg_attendance .= ' AND DATE(a.dInDate) >= ' . $this->db->escape($first_day_of_month);
                 $subquery_avg_attendance .= ' AND DATE(a.dInDate) <= ' . $this->db->escape($last_day_of_month);
             }
@@ -210,44 +214,30 @@ class Usage_reports_model extends CI_Model
         $this->applyJoins();
 
         // Handle search
-        $i = 0;
-        foreach ($this->column_search as $item) {
-            if (isset($requestData['search']['value'])) {
+        $search_value = isset($requestData['search']['value']) ? $requestData['search']['value'] : '';
+        foreach ($this->column_search as $i => $item) {
+            if ($search_value) {
                 if ($i === 0) {
                     $this->db->group_start();
-                    $this->db->like($item, $requestData['search']['value'], 'both');
+                    $this->db->like($item, $search_value, 'both');
                 } else {
-                    $this->db->or_like($item, $requestData['search']['value'], 'both');
+                    $this->db->or_like($item, $search_value, 'both');
                 }
 
-                if (count($this->column_search) - 1 == $i) {
+                if ($i === count($this->column_search) - 1) {
                     $this->db->group_end();
                 }
             }
-
-            if (!is_array($requestData['search']) && !empty($requestData['search'])) {
-                if ($i === 0) {
-                    $this->db->group_start();
-                    $this->db->like($item, $requestData['search'], 'both');
-                } else {
-                    $this->db->or_like($item, $requestData['search'], 'both');
-                }
-
-                if (count($this->column_search) - 1 == $i) {
-                    $this->db->group_end();
-                }
-            }
-
-            $i++;
         }
 
         // Handle ordering
         if (isset($requestData['order'])) {
             $this->db->order_by($this->column_order[$requestData['order']['0']['column']], $requestData['order']['0']['dir']);
-        } else if (isset($this->order_by)) {
+        } elseif (isset($this->order_by)) {
             $this->db->order_by($this->order_col, $this->order_by);
         }
     }
+
 
 
     /**
@@ -330,7 +320,7 @@ class Usage_reports_model extends CI_Model
         $this->db->from('location');
         $this->db->where('eStatus', 'active');
         $this->db->where('iRecDeleted <> 1');
-        $this->db->where('iAddedBy',$maincontractorId);
+        $this->db->where('iAddedBy', $maincontractorId);
         $query = $this->db->get();
         return $query->result_array();
     }
@@ -394,8 +384,8 @@ class Usage_reports_model extends CI_Model
     {
         $this->db->select('um.iUserId,um.vFullName');
         $this->db->from('user_master um');
-        $this->db->join('role_master rm','rm.iRoleId = um.iRoleId','left');
-        $this->db->where('rm.vRoleCode','main_contractor');
+        $this->db->join('role_master rm', 'rm.iRoleId = um.iRoleId', 'left');
+        $this->db->where('rm.vRoleCode', 'main_contractor');
         $this->db->where('um.iRecDeleted <> 1');
         $query = $this->db->get();
         return $query->result_array();
