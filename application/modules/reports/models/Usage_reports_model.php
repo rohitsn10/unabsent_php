@@ -279,8 +279,6 @@ class Usage_reports_model extends CI_Model
         if ($length != -1)
             $this->db->limit($length, $start);
         $query = $this->db->get();
-        pr($this->db->last_query(),1);
-
         return $query->result();
     }
 
