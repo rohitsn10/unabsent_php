@@ -202,10 +202,12 @@ class Usage_reports_model extends CI_Model
         $subquery_users_count .= ') as users_count';
 
         // Build the main query
-        $this->db->select($this->columns_list . ", $subquery_avg_attendance, $subquery_jobsite_count, $subquery_users_count", true);
+        $this->db->select($this->columns_list . ", $subquery_avg_attendance, $subquery_jobsite_count, $subquery_users_count", false);
         $this->db->from($this->table);
         $this->db->where('u.iRecDeleted <> 1');
         $this->db->where('rm.vRoleCode', 'main_contractor');
+
+        pr($this->db->last_query(),1);
 
         $this->applyJoins();
 
