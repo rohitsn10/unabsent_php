@@ -115,128 +115,143 @@ class Usage_reports_model extends CI_Model
         return $columnsJson;
     }
 
+    private function _get_avg_attendance_subquery()
+    {
+        return "
+    (SELECT COUNT(a.iAttendanceId)
+    FROM attendance a
+    LEFT JOIN jobsite j2 ON FIND_IN_SET(a.iUserId, j2.vSupervisor) > 0 
+    OR FIND_IN_SET(a.iUserId, j2.vWorker) > 0
+    WHERE a.iUserId IN (
+        SELECT um.iUserId
+        FROM user_master um
+        LEFT JOIN jobsite j ON FIND_IN_SET(um.iUserId, j.vSupervisor) > 0 
+        OR FIND_IN_SET(um.iUserId, j.vWorker) > 0
+        LEFT JOIN role_master rm1 ON rm1.iRoleId = um.iRoleId
+        WHERE rm1.vRoleCode IN ('supervisor', 'worker')
+        AND um.iAddedBy = u.iUserId
+        AND j.iAdminId = u.iUserId
+        AND um.iRecDeleted <> 1
+    )";
+    }
+
+    private function _get_jobsite_count_subquery()
+    {
+        return "
+    (SELECT COUNT(j.iJobsiteId) 
+    FROM jobsite j 
+    LEFT JOIN location l ON l.iAddedBy = u.iUserId
+    WHERE j.iAdminId = u.iUserId
+    AND j.iRecDeleted <> 1
+    AND j.iLocationId = l.iLocationId";
+    }
+
+    private function _get_users_count_subquery()
+    {
+        return "
+    (SELECT COUNT(DISTINCT um1.iUserId)
+    FROM jobsite j1
+    LEFT JOIN user_master um1 ON FIND_IN_SET(um1.iUserId, j1.vSupervisor) > 0 
+    OR FIND_IN_SET(um1.iUserId, j1.vWorker) > 0
+    LEFT JOIN role_master rm1 ON rm1.iRoleId = um1.iRoleId
+    WHERE rm1.vRoleCode IN ('supervisor', 'worker')
+    AND um1.iRecDeleted <> 1
+    AND um1.iAdminId = u.iUserId
+    AND j1.iAdminId = u.iUserId";
+    }
+
+
     /**
      * Constructs and prepares the database query for DataTables based on provided search and ordering parameters.
      * Handles searching, ordering, and applying joins to fetch data for the DataTables display.
      */
     private function _get_datatables_query($requestData)
-    {
-        // Fetch filter data from session
-        $filterData = $this->session->userdata('usage_reports');
+{
+    // Fetch filter data from session
+    $filterData = $this->session->userdata('usage_reports');
 
-        // Define the current month and year
-        $current_month = date('m');
-        $current_year = date('Y');
-        $first_day_of_month = "$current_year-$current_month-01";
-        $last_day_of_month = date("Y-m-t", strtotime($first_day_of_month));
+    // Define the current month and year
+    $current_month = date('m');
+    $current_year = date('Y');
+    $first_day_of_month = "$current_year-$current_month-01";
+    $last_day_of_month = date("Y-m-t", strtotime($first_day_of_month));
 
-        // Prepare subqueries
-        $subquery_avg_attendance = "
-        (SELECT COUNT(a.iAttendanceId)
-        FROM attendance a
-        LEFT JOIN jobsite j2 ON FIND_IN_SET(a.iUserId, j2.vSupervisor) > 0 
-        OR FIND_IN_SET(a.iUserId, j2.vWorker) > 0
-        WHERE a.iUserId IN (
-            SELECT um.iUserId
-            FROM user_master um
-            LEFT JOIN jobsite j ON FIND_IN_SET(um.iUserId, j.vSupervisor) > 0 
-            OR FIND_IN_SET(um.iUserId, j.vWorker) > 0
-            LEFT JOIN role_master rm1 ON rm1.iRoleId = um.iRoleId
-            WHERE rm1.vRoleCode IN ('supervisor', 'worker')
-            AND um.iAddedBy = u.iUserId
-            AND j.iAdminId = u.iUserId
-            AND um.iRecDeleted <> 1
-        )";
+    // Build subqueries
+    $subquery_avg_attendance = $this->_get_avg_attendance_subquery();
+    $subquery_jobsite_count = $this->_get_jobsite_count_subquery();
+    $subquery_users_count = $this->_get_users_count_subquery();
 
-        $subquery_jobsite_count = "
-        (SELECT COUNT(j.iJobsiteId) 
-        FROM jobsite j 
-        LEFT JOIN location l ON l.iAddedBy = u.iUserId
-        WHERE j.iAdminId = u.iUserId
-        AND j.iRecDeleted <> 1
-        AND j.iLocationId = l.iLocationId";
+    // Apply filters if present
+    if (!empty($filterData)) {
+        if (isset($filterData['iUserId']) && !empty($filterData['iUserId'])) {
+            $user_id = $filterData['iUserId'];
+            $this->db->where('u.iUserId', $user_id);
+        }
 
-        $subquery_users_count = "
-        (SELECT COUNT(DISTINCT um1.iUserId)
-        FROM jobsite j1
-        LEFT JOIN user_master um1 ON FIND_IN_SET(um1.iUserId, j1.vSupervisor) > 0 
-        OR FIND_IN_SET(um1.iUserId, j1.vWorker) > 0
-        LEFT JOIN role_master rm1 ON rm1.iRoleId = um1.iRoleId
-        WHERE rm1.vRoleCode IN ('supervisor', 'worker')
-        AND um1.iRecDeleted <> 1
-        AND um1.iAdminId = u.iUserId
-        AND j1.iAdminId = u.iUserId";
+        if (isset($filterData['iLocationId']) && !empty($filterData['iLocationId'])) {
+            $location_id = $filterData['iLocationId'];
+            $this->db->join('location l1', 'l1.iAddedBy = u.iUserId', 'left');
+            $this->db->where('l1.iLocationId', $location_id);
+            $subquery_jobsite_count .= ' AND j.iLocationId = ' . $this->db->escape($location_id);
+            $subquery_users_count .= ' AND j1.iLocationId = ' . $this->db->escape($location_id);
+            $subquery_avg_attendance .= ' AND j2.iLocationId = ' . $this->db->escape($location_id);
+        }
 
-        // Apply filters if present
-        if (!empty($filterData)) {
-            if (isset($filterData['iUserId']) && !empty($filterData['iUserId'])) {
-                $user_id = $filterData['iUserId'];
-                $this->db->where('u.iUserId', $user_id);
-            }
+        if (isset($filterData['startDate']) && !empty($filterData['startDate'])) {
+            $subquery_avg_attendance .= ' AND DATE(a.dInDate) >= ' . $this->db->escape($filterData['startDate']);
+        }
 
-            if (isset($filterData['iLocationId']) && !empty($filterData['iLocationId'])) {
-                $location_id = $filterData['iLocationId'];
-                $this->db->join('location l1', 'l1.iAddedBy = u.iUserId', 'left');
-                $this->db->where('l1.iLocationId', $location_id);
-                $subquery_jobsite_count .= ' AND j.iLocationId = ' . $this->db->escape($location_id);
-                $subquery_users_count .= ' AND j1.iLocationId = ' . $this->db->escape($location_id);
-                $subquery_avg_attendance .= ' AND j2.iLocationId = ' . $this->db->escape($location_id);
-            }
+        if (isset($filterData['endDate']) && !empty($filterData['endDate'])) {
+            $subquery_avg_attendance .= ' AND DATE(a.dInDate) <= ' . $this->db->escape($filterData['endDate']);
+        }
 
-            if (isset($filterData['startDate']) && !empty($filterData['startDate'])) {
-                $subquery_avg_attendance .= ' AND DATE(a.dInDate) >= ' . $this->db->escape($filterData['startDate']);
-            }
-
-            if (isset($filterData['endDate']) && !empty($filterData['endDate'])) {
-                $subquery_avg_attendance .= ' AND DATE(a.dInDate) <= ' . $this->db->escape($filterData['endDate']);
-            }
-
-            if (empty($filterData['startDate']) && empty($filterData['endDate'])) {
-                $subquery_avg_attendance .= ' AND DATE(a.dInDate) >= ' . $this->db->escape($first_day_of_month);
-                $subquery_avg_attendance .= ' AND DATE(a.dInDate) <= ' . $this->db->escape($last_day_of_month);
-            }
-        } else {
+        if (empty($filterData['startDate']) && empty($filterData['endDate'])) {
             $subquery_avg_attendance .= ' AND DATE(a.dInDate) >= ' . $this->db->escape($first_day_of_month);
             $subquery_avg_attendance .= ' AND DATE(a.dInDate) <= ' . $this->db->escape($last_day_of_month);
         }
+    } else {
+        $subquery_avg_attendance .= ' AND DATE(a.dInDate) >= ' . $this->db->escape($first_day_of_month);
+        $subquery_avg_attendance .= ' AND DATE(a.dInDate) <= ' . $this->db->escape($last_day_of_month);
+    }
 
-        // Close subqueries
-        $subquery_avg_attendance .= ') as avg_attendance';
-        $subquery_jobsite_count .= ') as jobsite_count';
-        $subquery_users_count .= ') as users_count';
+    // Close subqueries
+    $subquery_avg_attendance .= ') as avg_attendance';
+    $subquery_jobsite_count .= ') as jobsite_count';
+    $subquery_users_count .= ') as users_count';
 
-        // Build the main query
-        $this->db->select($this->columns_list . ", $subquery_avg_attendance, $subquery_jobsite_count, $subquery_users_count", false);
-        $this->db->from($this->table);
-        $this->db->where('u.iRecDeleted <> 1');
-        $this->db->where('rm.vRoleCode', 'main_contractor');
+    // Build the main query
+    $this->db->select($this->columns_list . ", $subquery_avg_attendance, $subquery_jobsite_count, $subquery_users_count", false);
+    $this->db->from($this->table);
+    $this->db->where('u.iRecDeleted <> 1');
+    $this->db->where('rm.vRoleCode', 'main_contractor');
 
-        $this->applyJoins();
+    $this->applyJoins();
 
-        // Handle search
-        $search_value = isset($requestData['search']['value']) ? $requestData['search']['value'] : '';
-        foreach ($this->column_search as $i => $item) {
-            if ($search_value) {
-                if ($i === 0) {
-                    $this->db->group_start();
-                    $this->db->like($item, $search_value, 'both');
-                } else {
-                    $this->db->or_like($item, $search_value, 'both');
-                }
+    // Handle search
+    $search_value = isset($requestData['search']['value']) ? $requestData['search']['value'] : '';
+    foreach ($this->column_search as $i => $item) {
+        if ($search_value) {
+            if ($i === 0) {
+                $this->db->group_start();
+                $this->db->like($item, $search_value, 'both');
+            } else {
+                $this->db->or_like($item, $search_value, 'both');
+            }
 
-                if ($i === count($this->column_search) - 1) {
-                    $this->db->group_end();
-                }
+            if ($i === count($this->column_search) - 1) {
+                $this->db->group_end();
             }
         }
-
-        // Handle ordering
-        if (isset($requestData['order'])) {
-            $this->db->order_by($this->column_order[$requestData['order']['0']['column']], $requestData['order']['0']['dir']);
-        } elseif (isset($this->order_by)) {
-            $this->db->order_by($this->order_col, $this->order_by);
-        }
     }
+
+    // Handle ordering
+    if (isset($requestData['order'])) {
+        $this->db->order_by($this->column_order[$requestData['order']['0']['column']], $requestData['order']['0']['dir']);
+    } elseif (isset($this->order_by)) {
+        $this->db->order_by($this->order_col, $this->order_by);
+    }
+}
+
 
 
 
