@@ -56,6 +56,11 @@
       "controller": "jobsite",
       "method": "index",
       "permission": "create"
+    },
+    "location": {
+      "controller": "location",
+      "method": "index",
+      "permission": "create"
     }
   },
   "area_management": {

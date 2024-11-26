@@ -2,14 +2,14 @@
     <div class="col-md-12 grid-margin transparent">
         <div class="row">
             <?php if ($this->session->userdata('vRoleCode') == 'main_contractor') { ?>
-                <a href="<?= base_url("device_management/device_health/index") ?>" class="col-md-3 mb-4 stretch-card transparent">
+                <!-- <a href="<?= base_url("device_management/device_health/index") ?>" class="col-md-3 mb-4 stretch-card transparent">
                     <div class="card card-tale shadow">
                         <div class="card-body">
                             <p class="mb-4">Total Devices</p>
                             <p class="fs-30 mb-2"><?= $total_device ?></p>
                         </div>
                     </div>
-                </a>
+                </a> -->
                 <a href="<?= base_url("alerts_management/alerts/index") ?>" class="col-md-3 mb-4 stretch-card transparent">
                     <div class="card card-tale shadow">
                         <div class="card-body">
@@ -100,14 +100,14 @@
                         </div>
                     </div>
                 </a>
-                <a href="<?= base_url("device_management/device_health/index") ?>" class="col-md-3 mb-4 stretch-card transparent">
+                <!-- <a href="<?= base_url("device_management/device_health/index") ?>" class="col-md-3 mb-4 stretch-card transparent">
                     <div class="card card-dark-blue shadow">
                         <div class="card-body">
                             <p class="mb-4">Total Devices</p>
                             <p class="fs-30 mb-2"><?= $total_device ?></p>
                         </div>
                     </div>
-                </a>
+                </a> -->
                 <a href="<?= base_url("role_permission/role/index") ?>" class="col-md-3 mb-4 stretch-card transparent">
                     <div class="card card-dark-blue shadow">
                         <div class="card-body">
@@ -117,14 +117,14 @@
                     </div>
                 </a>
             <?php } elseif ($this->session->userdata('vRoleCode') == 'admin') { ?>
-                <a href="<?= base_url("device_management/device_health/index") ?>" class="col-md-3 mb-4 stretch-card transparent">
+                <!-- <a href="<?= base_url("device_management/device_health/index") ?>" class="col-md-3 mb-4 stretch-card transparent">
                     <div class="card card-tale shadow">
                         <div class="card-body">
                             <p class="mb-4">Total Devices</p>
                             <p class="fs-30 mb-2"><?= $total_device ?></p>
                         </div>
                     </div>
-                </a>
+                </a> -->
                 <a href="<?= base_url("alerts_management/alerts/index") ?>" class="col-md-3 mb-4 stretch-card transparent">
                     <div class="card card-tale shadow">
                         <div class="card-body">

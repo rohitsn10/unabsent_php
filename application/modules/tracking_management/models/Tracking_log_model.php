@@ -81,13 +81,13 @@ class Tracking_log_model extends CI_Model
                 "width" => "10%",
                 "className" => "text-center"
             ],
-            [
-                "data" => "vDeviceSerial",
-                "orderable" => false,
-                "searchable" => false,
-                "width" => "10%",
-                "className" => "text-center"
-            ],
+            // [
+            //     "data" => "vDeviceSerial",
+            //     "orderable" => false,
+            //     "searchable" => false,
+            //     "width" => "10%",
+            //     "className" => "text-center"
+            // ],
             [
                 "data" => "action",
                 "orderable" => false,

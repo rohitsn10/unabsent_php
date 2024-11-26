@@ -128,81 +128,331 @@ class Usage_reports_model extends CI_Model
         $last_day_of_month = date("Y-m-t", strtotime($first_day_of_month));
 
         // Prepare subqueries
-        $subquery_avg_attendance = '
+        // $subquery_avg_attendance = '
+        $this->db->select("
+        u.iUserId,
+        u.vFullName,
         (SELECT COUNT(a.iAttendanceId)
         FROM attendance a
         LEFT JOIN jobsite j2 ON FIND_IN_SET(a.iUserId, j2.vSupervisor) > 0 
         OR FIND_IN_SET(a.iUserId, j2.vWorker) > 0
         WHERE a.iUserId IN (
-        SELECT um.iUserId
-        FROM user_master um
-        LEFT JOIN jobsite j ON FIND_IN_SET(um.iUserId, j.vSupervisor) > 0 
-        OR FIND_IN_SET(um.iUserId, j.vWorker) > 0
-        LEFT JOIN role_master rm1 ON rm1.iRoleId = um.iRoleId
-        WHERE rm1.vRoleCode IN ("supervisor", "worker")
-        AND um.iAddedBy = u.iUserId
-        AND j.iAdminId = u.iUserId
-        AND um.iRecDeleted <> 1)';
-
-        $subquery_jobsite_count = '
+         SELECT um.iUserId
+         FROM user_master um
+         LEFT JOIN jobsite j ON FIND_IN_SET(um.iUserId, j.vSupervisor) > 0 
+         OR FIND_IN_SET(um.iUserId, j.vWorker) > 0
+         LEFT JOIN role_master rm1 ON rm1.iRoleId = um.iRoleId
+         WHERE rm1.vRoleCode IN ('supervisor', 'worker')
+         AND um.iAddedBy = u.iUserId
+         AND j.iAdminId = u.iUserId
+         AND um.iRecDeleted <> 1
+        ) 
+        ) as avg_attendance,
+    
         (SELECT COUNT(j.iJobsiteId) 
-         FROM jobsite j 
-         LEFT JOIN location l ON l.iAddedBy = u.iUserId
-         WHERE j.iAdminId = u.iUserId
-         AND j.iRecDeleted <> 1
-         AND j.iLocationId = l.iLocationId';
-
-        $subquery_users_count = '
+        FROM jobsite j 
+        LEFT JOIN location l ON l.iAddedBy = u.iUserId
+        WHERE j.iAdminId = u.iUserId
+        AND j.iRecDeleted <> 1
+        AND j.iLocationId = l.iLocationId
+        ) as jobsite_count,
+    
         (SELECT COUNT(DISTINCT um1.iUserId)
         FROM jobsite j1
         LEFT JOIN user_master um1 ON FIND_IN_SET(um1.iUserId, j1.vSupervisor) > 0 
         OR FIND_IN_SET(um1.iUserId, j1.vWorker) > 0
         LEFT JOIN role_master rm1 ON rm1.iRoleId = um1.iRoleId
-        WHERE rm1.vRoleCode IN ("supervisor", "worker")
+        WHERE rm1.vRoleCode IN ('supervisor', 'worker')
         AND um1.iRecDeleted <> 1
         AND um1.iAdminId = u.iUserId
-        AND j1.iAdminId = u.iUserId';
+        AND j1.iAdminId = u.iUserId
+        ) as users_count
+        ", false);
 
         // Apply filters if present
         if (!empty($filterData)) {
 
-            if(isset($filterData['iUserId']) && !empty($filterData['iUserId'])){
+            if (isset($filterData['iUserId']) && !empty($filterData['iUserId'])) {
                 $user_id = $filterData['iUserId'];
-                $this->db->where('u.iUserId',$user_id);
+                $this->db->select("
+                u.iUserId,
+                u.vFullName,
+                (SELECT COUNT(a.iAttendanceId)
+                FROM attendance a
+                LEFT JOIN jobsite j2 ON FIND_IN_SET(a.iUserId, j2.vSupervisor) > 0 
+                OR FIND_IN_SET(a.iUserId, j2.vWorker) > 0
+                WHERE a.iUserId IN (
+                SELECT um.iUserId
+                FROM user_master um
+                LEFT JOIN jobsite j ON FIND_IN_SET(um.iUserId, j.vSupervisor) > 0 
+                OR FIND_IN_SET(um.iUserId, j.vWorker) > 0
+                LEFT JOIN role_master rm1 ON rm1.iRoleId = um.iRoleId
+                WHERE rm1.vRoleCode IN ('supervisor', 'worker')
+                AND um.iAddedBy = u.iUserId
+                AND j.iAdminId = u.iUserId
+                AND um.iRecDeleted <> 1
+                ) 
+                ) as avg_attendance,
+            
+                (SELECT COUNT(j.iJobsiteId) 
+                FROM jobsite j 
+                LEFT JOIN location l ON l.iAddedBy = u.iUserId
+                WHERE j.iAdminId = u.iUserId
+                AND j.iRecDeleted <> 1
+                AND j.iLocationId = l.iLocationId
+                ) as jobsite_count,
+            
+                (SELECT COUNT(DISTINCT um1.iUserId)
+                FROM jobsite j1
+                LEFT JOIN user_master um1 ON FIND_IN_SET(um1.iUserId, j1.vSupervisor) > 0 
+                OR FIND_IN_SET(um1.iUserId, j1.vWorker) > 0
+                LEFT JOIN role_master rm1 ON rm1.iRoleId = um1.iRoleId
+                WHERE rm1.vRoleCode IN ('supervisor', 'worker')
+                AND um1.iRecDeleted <> 1
+                AND um1.iAdminId = u.iUserId
+                AND j1.iAdminId = u.iUserId
+                ) as users_count
+                ", false);
+
+                $this->db->where('u.iUserId', $user_id);
             }
 
             if (isset($filterData['iLocationId']) && !empty($filterData['iLocationId'])) {
                 $location_id = $filterData['iLocationId'];
-                $this->db->join('location l1', 'l1.iAddedBy = u.iUserId', 'left');
-                $this->db->where('l1.iLocationId', $location_id);
-                $subquery_jobsite_count .= ' AND j.iLocationId = ' . $this->db->escape($location_id);
-                $subquery_users_count .= ' AND j1.iLocationId = ' . $this->db->escape($location_id);
-                $subquery_avg_attendance .= ' AND j2.iLocationId = ' . $this->db->escape($location_id);
+            
+                // Select the necessary columns
+                $this->db->select("
+                    u.iUserId,
+                    u.vFullName,
+                    (SELECT COUNT(a.iAttendanceId)
+                    FROM attendance a
+                    LEFT JOIN jobsite j2 ON FIND_IN_SET(a.iUserId, j2.vSupervisor) > 0 
+                    OR FIND_IN_SET(a.iUserId, j2.vWorker) > 0
+                    WHERE a.iUserId IN (
+                        SELECT um.iUserId
+                        FROM user_master um
+                        LEFT JOIN jobsite j ON FIND_IN_SET(um.iUserId, j.vSupervisor) > 0 
+                        OR FIND_IN_SET(um.iUserId, j.vWorker) > 0
+                        LEFT JOIN role_master rm1 ON rm1.iRoleId = um.iRoleId
+                        WHERE rm1.vRoleCode IN ('supervisor', 'worker')
+                        AND um.iAddedBy = u.iUserId
+                        AND j.iAdminId = u.iUserId
+                        AND um.iRecDeleted <> 1
+                    ) 
+                    ) as avg_attendance,
+                
+                    (SELECT COUNT(j.iJobsiteId) 
+                    FROM jobsite j 
+                    LEFT JOIN location l ON l.iLocationId = j.iLocationId  -- Join jobsite to location table for iLocationId
+                    WHERE j.iAdminId = u.iUserId
+                    AND j.iRecDeleted <> 1
+                    AND l.iLocationId = $location_id  -- Filter by location_id
+                    ) as jobsite_count,
+            
+                    (SELECT COUNT(DISTINCT um1.iUserId)
+                    FROM jobsite j1
+                    LEFT JOIN user_master um1 ON FIND_IN_SET(um1.iUserId, j1.vSupervisor) > 0 
+                    OR FIND_IN_SET(um1.iUserId, j1.vWorker) > 0
+                    LEFT JOIN role_master rm1 ON rm1.iRoleId = um1.iRoleId
+                    LEFT JOIN location l1 ON l1.iLocationId = j1.iLocationId  -- Join jobsite to location table
+                    WHERE rm1.vRoleCode IN ('supervisor', 'worker')
+                    AND um1.iRecDeleted <> 1
+                    AND um1.iAdminId = u.iUserId
+                    AND j1.iAdminId = u.iUserId
+                    AND l1.iLocationId = $location_id  -- Filter by location_id
+                    ) as users_count
+                ", false);
+            
+                // Apply joins and conditions
+                $this->db->join('location l1', 'l1.iAddedBy = u.iUserId', 'left');  // Join location table for users and attendance counts
+                $this->db->where('l1.iLocationId', $location_id);  // Filter by location for user counts
+            
+                // Ensure you join and filter `jobsite` table correctly
+                // $this->db->where('j.iLocationId', $location_id);  // For jobsite count
+                // $this->db->where('j1.iLocationId', $location_id); // For users count
+                // $this->db->where('j2.iLocationId', $location_id); // For attendance count
             }
+            
 
-            if (isset($filterData['startDate']) && !empty($filterData['startDate']) && isset($filterData['endDate']) && !empty($filterData['endDate'])) {
-                $subquery_avg_attendance .= ' AND DATE(a.dInDate) >= ' . $this->db->escape($filterData['startDate']);
-                $subquery_avg_attendance .= ' AND DATE(a.dInDate) <= ' . $this->db->escape($filterData['endDate']);
-            } elseif (isset($filterData['startDate']) && !empty($filterData['startDate'])) {
-                $subquery_avg_attendance .= ' AND DATE(a.dInDate) >= ' . $this->db->escape($filterData['startDate']);
-            } elseif (isset($filterData['endDate']) && !empty($filterData['endDate'])) {
-                $subquery_avg_attendance .= ' AND DATE(a.dInDate) <= ' . $this->db->escape($filterData['endDate']);
-            } else {
-                $subquery_avg_attendance .= ' AND DATE(a.dInDate) >= ' . $this->db->escape($first_day_of_month);
-                $subquery_avg_attendance .= ' AND DATE(a.dInDate) <= ' . $this->db->escape($last_day_of_month);
-            }
-        } else {
-            $subquery_avg_attendance .= ' AND DATE(a.dInDate) >= ' . $this->db->escape($first_day_of_month);
-            $subquery_avg_attendance .= ' AND DATE(a.dInDate) <= ' . $this->db->escape($last_day_of_month);
+            // Check if both startDate and endDate are provided
+            // if (isset($filterData['startDate']) && !empty($filterData['startDate']) && isset($filterData['endDate']) && !empty($filterData['endDate'])) {
+            //     $this->db->select("
+            //     u.iUserId,
+            //     u.vFullName,
+            //     (SELECT COUNT(a.iAttendanceId)
+            //     FROM attendance a
+            //     LEFT JOIN jobsite j2 ON FIND_IN_SET(a.iUserId, j2.vSupervisor) > 0 
+            //     OR FIND_IN_SET(a.iUserId, j2.vWorker) > 0
+            //     WHERE a.iUserId IN (
+            //     SELECT um.iUserId
+            //     FROM user_master um
+            //     LEFT JOIN jobsite j ON FIND_IN_SET(um.iUserId, j.vSupervisor) > 0 
+            //     OR FIND_IN_SET(um.iUserId, j.vWorker) > 0
+            //     LEFT JOIN role_master rm1 ON rm1.iRoleId = um.iRoleId
+            //     WHERE rm1.vRoleCode IN ('supervisor', 'worker')
+            //     AND um.iAddedBy = u.iUserId
+            //     AND j.iAdminId = u.iUserId
+            //     AND um.iRecDeleted <> 1
+            //     ) 
+            //     ) as avg_attendance,
+            
+            //     (SELECT COUNT(j.iJobsiteId) 
+            //     FROM jobsite j 
+            //     LEFT JOIN location l ON l.iAddedBy = u.iUserId
+            //     WHERE j.iAdminId = u.iUserId
+            //     AND j.iRecDeleted <> 1
+            //     AND j.iLocationId = l.iLocationId
+            //     ) as jobsite_count,
+            
+            //     (SELECT COUNT(DISTINCT um1.iUserId)
+            //     FROM jobsite j1
+            //     LEFT JOIN user_master um1 ON FIND_IN_SET(um1.iUserId, j1.vSupervisor) > 0 
+            //     OR FIND_IN_SET(um1.iUserId, j1.vWorker) > 0
+            //     LEFT JOIN role_master rm1 ON rm1.iRoleId = um1.iRoleId
+            //     WHERE rm1.vRoleCode IN ('supervisor', 'worker')
+            //     AND um1.iRecDeleted <> 1
+            //     AND um1.iAdminId = u.iUserId
+            //     AND j1.iAdminId = u.iUserId
+            //     ) as users_count
+            //     ", false);
+            //     // Apply both startDate and endDate to subquery
+            //     $this->db->where('DATE(a.dInDate) >=', $filterData['startDate']);
+            //     $this->db->where('DATE(a.dInDate) <=', $filterData['endDate']);
+            // } elseif (isset($filterData['startDate']) && !empty($filterData['startDate'])) {
+            //     $this->db->select("
+            //     u.iUserId,
+            //     u.vFullName,
+            //     (SELECT COUNT(a.iAttendanceId)
+            //     FROM attendance a
+            //     LEFT JOIN jobsite j2 ON FIND_IN_SET(a.iUserId, j2.vSupervisor) > 0 
+            //     OR FIND_IN_SET(a.iUserId, j2.vWorker) > 0
+            //     WHERE a.iUserId IN (
+            //     SELECT um.iUserId
+            //     FROM user_master um
+            //     LEFT JOIN jobsite j ON FIND_IN_SET(um.iUserId, j.vSupervisor) > 0 
+            //     OR FIND_IN_SET(um.iUserId, j.vWorker) > 0
+            //     LEFT JOIN role_master rm1 ON rm1.iRoleId = um.iRoleId
+            //     WHERE rm1.vRoleCode IN ('supervisor', 'worker')
+            //     AND um.iAddedBy = u.iUserId
+            //     AND j.iAdminId = u.iUserId
+            //     AND um.iRecDeleted <> 1
+            //     ) 
+            //     ) as avg_attendance,
+            
+            //     (SELECT COUNT(j.iJobsiteId) 
+            //     FROM jobsite j 
+            //     LEFT JOIN location l ON l.iAddedBy = u.iUserId
+            //     WHERE j.iAdminId = u.iUserId
+            //     AND j.iRecDeleted <> 1
+            //     AND j.iLocationId = l.iLocationId
+            //     ) as jobsite_count,
+            
+            //     (SELECT COUNT(DISTINCT um1.iUserId)
+            //     FROM jobsite j1
+            //     LEFT JOIN user_master um1 ON FIND_IN_SET(um1.iUserId, j1.vSupervisor) > 0 
+            //     OR FIND_IN_SET(um1.iUserId, j1.vWorker) > 0
+            //     LEFT JOIN role_master rm1 ON rm1.iRoleId = um1.iRoleId
+            //     WHERE rm1.vRoleCode IN ('supervisor', 'worker')
+            //     AND um1.iRecDeleted <> 1
+            //     AND um1.iAdminId = u.iUserId
+            //     AND j1.iAdminId = u.iUserId
+            //     ) as users_count
+            //     ", false);
+            //     // Apply only startDate to subquery
+            //     $this->db->where('DATE(a.dInDate) >=', $filterData['startDate']);
+            // } elseif (isset($filterData['endDate']) && !empty($filterData['endDate'])) {
+                $this->db->select("
+                u.iUserId,
+                u.vFullName,
+                (SELECT COUNT(a.iAttendanceId)
+                FROM attendance a
+                LEFT JOIN jobsite j2 ON FIND_IN_SET(a.iUserId, j2.vSupervisor) > 0 
+                OR FIND_IN_SET(a.iUserId, j2.vWorker) > 0
+                WHERE a.iUserId IN (
+                SELECT um.iUserId
+                FROM user_master um
+                LEFT JOIN jobsite j ON FIND_IN_SET(um.iUserId, j.vSupervisor) > 0 
+                OR FIND_IN_SET(um.iUserId, j.vWorker) > 0
+                LEFT JOIN role_master rm1 ON rm1.iRoleId = um.iRoleId
+                WHERE rm1.vRoleCode IN ('supervisor', 'worker')
+                AND um.iAddedBy = u.iUserId
+                AND j.iAdminId = u.iUserId
+                AND um.iRecDeleted <> 1
+                ) 
+                ) as avg_attendance,
+            
+                (SELECT COUNT(j.iJobsiteId) 
+                FROM jobsite j 
+                LEFT JOIN location l ON l.iAddedBy = u.iUserId
+                WHERE j.iAdminId = u.iUserId
+                AND j.iRecDeleted <> 1
+                AND j.iLocationId = l.iLocationId
+                ) as jobsite_count,
+            
+                (SELECT COUNT(DISTINCT um1.iUserId)
+                FROM jobsite j1
+                LEFT JOIN user_master um1 ON FIND_IN_SET(um1.iUserId, j1.vSupervisor) > 0 
+                OR FIND_IN_SET(um1.iUserId, j1.vWorker) > 0
+                LEFT JOIN role_master rm1 ON rm1.iRoleId = um1.iRoleId
+                WHERE rm1.vRoleCode IN ('supervisor', 'worker')
+                AND um1.iRecDeleted <> 1
+                AND um1.iAdminId = u.iUserId
+                AND j1.iAdminId = u.iUserId
+                ) as users_count
+                ", false);
+                // Apply only endDate to subquery
+                $this->db->where('DATE(a.dInDate) <=', $filterData['endDate']);
+            // } else {
+                $this->db->select("
+                u.iUserId,
+                u.vFullName,
+                (SELECT COUNT(a.iAttendanceId)
+                FROM attendance a
+                WHERE DATE(a.dInDate) >= $first_day_of_month
+                AND DATE(a.dInDate) <= $last_day_of_month
+                LEFT JOIN jobsite j2 ON FIND_IN_SET(a.iUserId, j2.vSupervisor) > 0 
+                OR FIND_IN_SET(a.iUserId, j2.vWorker) > 0
+                WHERE a.iUserId IN (
+                SELECT um.iUserId
+                FROM user_master um
+                LEFT JOIN jobsite j ON FIND_IN_SET(um.iUserId, j.vSupervisor) > 0 
+                OR FIND_IN_SET(um.iUserId, j.vWorker) > 0
+                LEFT JOIN role_master rm1 ON rm1.iRoleId = um.iRoleId
+                WHERE rm1.vRoleCode IN ('supervisor', 'worker')
+                AND um.iAddedBy = u.iUserId
+                AND j.iAdminId = u.iUserId
+                AND um.iRecDeleted <> 1
+                ) 
+                ) as avg_attendance,
+            
+                (SELECT COUNT(j.iJobsiteId) 
+                FROM jobsite j 
+                LEFT JOIN location l ON l.iAddedBy = u.iUserId
+                WHERE j.iAdminId = u.iUserId
+                AND j.iRecDeleted <> 1
+                AND j.iLocationId = l.iLocationId
+                ) as jobsite_count,
+            
+                (SELECT COUNT(DISTINCT um1.iUserId)
+                FROM jobsite j1
+                LEFT JOIN user_master um1 ON FIND_IN_SET(um1.iUserId, j1.vSupervisor) > 0 
+                OR FIND_IN_SET(um1.iUserId, j1.vWorker) > 0
+                LEFT JOIN role_master rm1 ON rm1.iRoleId = um1.iRoleId
+                WHERE rm1.vRoleCode IN ('supervisor', 'worker')
+                AND um1.iRecDeleted <> 1
+                AND um1.iAdminId = u.iUserId
+                AND j1.iAdminId = u.iUserId
+                ) as users_count
+                ", false);
+                // If no startDate or endDate is provided, default to the current month's first and last days
+                // $this->db->where('DATE(a.dInDate) >=', $first_day_of_month);
+                // $this->db->where('DATE(a.dInDate) <=', $last_day_of_month);
+            // }
         }
 
-        // Close subqueries
-        $subquery_avg_attendance .= ') as avg_attendance';
-        $subquery_jobsite_count .= ') as jobsite_count';
-        $subquery_users_count .= ') as users_count';
 
         // Build the main query
-        $this->db->select($this->columns_list . ", $subquery_avg_attendance, $subquery_jobsite_count, $subquery_users_count", false);
+        // $this->db->select($this->columns_list . ", $subquery_avg_attendance, $subquery_jobsite_count, $subquery_users_count", false);
         $this->db->from($this->table);
         $this->db->where('u.iRecDeleted <> 1');
         $this->db->where('rm.vRoleCode', 'main_contractor');
@@ -330,7 +580,7 @@ class Usage_reports_model extends CI_Model
         $this->db->from('location');
         $this->db->where('eStatus', 'active');
         $this->db->where('iRecDeleted <> 1');
-        $this->db->where('iAddedBy',$maincontractorId);
+        $this->db->where('iAddedBy', $maincontractorId);
         $query = $this->db->get();
         return $query->result_array();
     }
@@ -394,8 +644,8 @@ class Usage_reports_model extends CI_Model
     {
         $this->db->select('um.iUserId,um.vFullName');
         $this->db->from('user_master um');
-        $this->db->join('role_master rm','rm.iRoleId = um.iRoleId','left');
-        $this->db->where('rm.vRoleCode','main_contractor');
+        $this->db->join('role_master rm', 'rm.iRoleId = um.iRoleId', 'left');
+        $this->db->where('rm.vRoleCode', 'main_contractor');
         $this->db->where('um.iRecDeleted <> 1');
         $query = $this->db->get();
         return $query->result_array();

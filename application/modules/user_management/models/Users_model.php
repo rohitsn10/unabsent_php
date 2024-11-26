@@ -96,13 +96,13 @@ class Users_model extends CI_Model
                 "width" => "10%",
                 "className" => "text-center"
             ],
-            [
-                "data" => "vDeviceSerial",
-                "orderable" => false,
-                "searchable" => false,
-                "width" => "15%",
-                "className" => "text-center"
-            ],
+            // [
+            //     "data" => "vDeviceSerial",
+            //     "orderable" => false,
+            //     "searchable" => false,
+            //     "width" => "15%",
+            //     "className" => "text-center"
+            // ],
             // [
             //     "data" => "vBatteryPercentage",
             //     "orderable" => false,

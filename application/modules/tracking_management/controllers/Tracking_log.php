@@ -83,7 +83,7 @@ class Tracking_log extends MX_Controller
                 'vFullName' => fill_empty(ucfirst($tracking_log->vFullName)),
                 'vPhoneNumber' => formatPhoneNumber($tracking_log->vPhoneNumber),
                 'vRoleName' => $tracking_log->vRoleName,
-                'vDeviceSerial' => $tracking_log->vDeviceSerial,
+                // 'vDeviceSerial' => $tracking_log->vDeviceSerial,
                 'action' => '<a href="' . $edit_url . '" title="View" class="text-primary fs-15 mr-2"><i class="icon-eye"></i></a>',
 
             ];

@@ -84,7 +84,7 @@ class Users extends MX_Controller
                 'vPhoneNumber' => formatPhoneNumber($users->vPhoneNumber),
                 'vEmailId' => fill_empty($users->vEmailId),
                 'vRoleName' => $users->vRoleName,
-                'vDeviceSerial' => $users->vDeviceSerial,
+                // 'vDeviceSerial' => $users->vDeviceSerial,
                 // 'vBatteryPercentage' => isset($users->vBatteryPercentage) ? $users->vBatteryPercentage . "%" : '',
                 'eStatus' => ucfirst($users->eStatus),
                 'action' => $action
