@@ -13,5 +13,10 @@ $HmvcMenu["jobsite_management"] = array(
         "controller" => "jobsite_stage",
         "method" => "index",
         "permission" => "create"
+    ),
+    "location" => array(
+        "controller" => "location",
+        "method" => "index",
+        "permission" => "create"
     )
 );

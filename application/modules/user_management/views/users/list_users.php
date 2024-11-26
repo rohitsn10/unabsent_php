@@ -23,7 +23,7 @@
                             <th>Phone Number</th>
                             <th>Email</th>
                             <th>Role</th>
-                            <th>Device Serial Number</th>
+                            <!-- <th>Device Serial Number</th> -->
                             <!-- <th>Battery Percentage</th> -->
                             <th>Status</th>
                             <?php if ($roleCode != 'sub_contractor') { ?>

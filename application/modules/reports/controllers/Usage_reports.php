@@ -52,7 +52,7 @@ class Usage_reports extends MX_Controller
     public function getAjaxData()
     {
         $list = $this->usage_reports_model->get_datatables($this->params_arr);
-        // pr($list,1);
+        // pr($this->db->last_query(),1);
         $data = $this->formatDataTableData($list);
 
         $output = [

@@ -66,12 +66,12 @@
 
     </div>
 
-    <div class="form-group">
+    <!-- <div class="form-group">
         <label for="iTrackingDeviceId" class="form-label">Assign Device</label>
         <select name="iTrackingDeviceId" id="iTrackingDeviceId" class="form-control">
             <option></option>
         </select>
-    </div>
+    </div> -->
 
     <div class="form-group row">
         <div class="col-lg-10">
@@ -264,6 +264,12 @@
             return age >= 18;
         }, "User must be above 18 years old.");
 
+        $.validator.addMethod("strictEmail", function(value, element) {
+            
+            var strictEmailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            return this.optional(element) || strictEmailPattern.test(value);
+        }, "Please enter a valid email address.");
+
         var existingImage = "<?= isset($data['vAadharImage']) ? $data['vAadharImage'] : '' ?>";
         var validationRules = {
             vFullName: {
@@ -278,6 +284,7 @@
                     return false;
                 },
                 email: true,
+                strictEmail: true,
                 remote: {
                     url: email_check_url,
                     type: "post",
@@ -340,7 +347,8 @@
                 vEmailId: {
                     required: "Email is required",
                     email: "Please enter a valid email",
-                    remote: "Email already exists"
+                    remote: "Email already exists",
+                    strictEmail: "Please enter a valid email",
                 },
                 vAadharImage: {
                     required: "Aadhaar image is required",

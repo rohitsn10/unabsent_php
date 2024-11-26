@@ -85,6 +85,12 @@
             return this.optional(element) || contactPattern.test(value);
         }, "Please enter a Phone Number.");
 
+        $.validator.addMethod("strictEmail", function(value, element) {
+            
+            var strictEmailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            return this.optional(element) || strictEmailPattern.test(value);
+        }, "Please enter a valid email address.");
+
         $("#add_update_form").validate({
             rules: {
                 vFullName: {
@@ -96,6 +102,7 @@
                 vEmailId: {
                     required: true,
                     email: true,
+                    strictEmail:true,
                     remote: {
                         url: email_check_url,
                         type: "post",
@@ -142,7 +149,8 @@
                 vEmailId: {
                     required: "Please enter email address",
                     email: 'Inavlid email format',
-                    remote: "Email already exists"
+                    remote: "Email already exists",
+                    strictEmail: "Inavlid email format",
                 },
                 iRoleId: {
                     required: "Role is required",

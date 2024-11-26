@@ -28,7 +28,7 @@
                             <a class="dropdown-toggle text-light" href="#" role="button" id="xp-userprofile" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <img src="<?= get_image("users", $this->session->userdata("vProfileImage"), "list", "url") ?>" alt="user-profile" class="rounded-circle img-fluid">
                                 <span class="xp-user-live"></span>
-                                <span class="xp-user-name text-white">
+                                <span class="xp-user-name text-black">
                                     <strong><?= $this->session->userdata('vFullName') ?> </strong> ( <?= $this->session->userdata('vRoleName') ?> )
                                 </span>
                             </a>

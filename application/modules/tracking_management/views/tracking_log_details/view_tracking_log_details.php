@@ -8,10 +8,10 @@
                             <th>Full Name</th>
                             <td><?= isset($data['vFullName']) ? $data['vFullName'] : '' ?></td>
                         </tr>
-                        <tr>
+                        <!-- <tr>
                             <th>Device Serial</th>
                             <td><?= isset($data['vDeviceSerial']) ? $data['vDeviceSerial'] : '--' ?></td>
-                        </tr>
+                        </tr> -->
                         <tr>
                             <th>Total hour</th>
                             <td><?= isset($total_hours) ? $total_hours : '--' ?></td>

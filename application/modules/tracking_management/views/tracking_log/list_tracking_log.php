@@ -49,7 +49,7 @@
                             <th>User Name</th>
                             <th>Contact Number</th>
                             <th>User Type</th>
-                            <th>Device Serial</th>
+                            <!-- <th>Device Serial</th> -->
                             <th>Action</th>
                         </tr>
                     </thead>
