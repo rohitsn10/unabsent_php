@@ -16,4 +16,8 @@ $HmvcMenu["user_management"] = array(
         "controller" => "users",
         "method"     => "index",
     ),
+    "sub_admin" => array(
+        "controller" => "sub_admin",
+        "method"     => "index",
+    ),
 );

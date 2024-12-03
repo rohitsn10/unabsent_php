@@ -74,13 +74,13 @@ class Main_contractor_reports_model extends CI_Model
                 "width" => "10%",
                 "className" => "text-center"
             ],
-            [
-                "data" => "iTrackingDeviceId",
-                "orderable" => false,
-                "searchable" => true,
-                "width" => "10%",
-                "className" => "text-center"
-            ],
+            // [
+            //     "data" => "iTrackingDeviceId",
+            //     "orderable" => false,
+            //     "searchable" => true,
+            //     "width" => "10%",
+            //     "className" => "text-center"
+            // ],
             [
                 "data" => "jobsite",
                 "orderable" => false,
@@ -125,6 +125,9 @@ class Main_contractor_reports_model extends CI_Model
 
         $this->db->where('u.iRecDeleted <> 1');
         $this->db->where('rm.vRoleCode', 'main_contractor');
+        if ($this->session->userdata['vRoleCode'] == 'sub_admin') {
+            $this->db->where('u.iAddedBy', $this->session->userdata['iUserId']);
+        }
 
         $filterData = $this->session->userdata('main_contractor_reports');
         if (!empty($filterData) && isset($filterData['range'])) {
@@ -226,6 +229,9 @@ class Main_contractor_reports_model extends CI_Model
         $this->applyJoins();
         $this->db->where('u.iRecDeleted <> 1');
         $this->db->where('rm.vRoleCode', 'main_contractor');
+        if ($this->session->userdata['vRoleCode'] == 'sub_admin') {
+            $this->db->where('u.iAddedBy', $this->session->userdata['iUserId']);
+        }
         return $this->db->count_all_results();
     }
 

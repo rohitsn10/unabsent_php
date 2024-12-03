@@ -70,7 +70,7 @@ class Jobsite_stage extends MX_Controller
 			$no++;
 			$edit_url = base_url('jobsite_management/jobsite_stage/add/') . $this->general->encrypt($jobsite_stage->iJobStatusId);
 			$action = '';
-			if($jobsite_stage->iAddedBy != 0 || $this->session->userdata('vRoleCode') == 'superadmin'){
+			if($jobsite_stage->iAddedBy != 0 || $this->session->userdata('vRoleCode') == 'superadmin' || $this->session->userdata['vRoleCode'] == 'sub_admin'){
 				$action = '<a href="' . $edit_url . '" title="Edit" class="text-primary mr-2 fs-15"><i class="icon-pencil"></i></a>';
 			}
 			$row = [

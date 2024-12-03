@@ -32,6 +32,10 @@
   },
   "user_management": {
     "icon": "<i class='icon-people'></i>",
+    "sub_admin": {
+      "controller": "sub_admin",
+      "method": "index"
+    },
     "main_contractor": {
       "controller": "main_contractor",
       "method": "index"

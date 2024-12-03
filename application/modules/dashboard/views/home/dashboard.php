@@ -42,7 +42,7 @@
                         </div>
                     </div>
                 </a> -->
-                <a href="<?= base_url("user_management/users/index") ?>"  class="col-md-3 mb-4 stretch-card transparent">
+                <a href="<?= base_url("user_management/users/index") ?>" class="col-md-3 mb-4 stretch-card transparent">
                     <div class="card card-dark-blue shadow">
                         <div class="card-body">
                             <p class="mb-4">Total Users</p>
@@ -149,7 +149,7 @@
                         </div>
                     </div>
                 </a>
-             <!--    <a href="<?= base_url("tracking_management/tracking/index") ?>" class="col-md-3 mb-4 stretch-card transparent">
+                <!--    <a href="<?= base_url("tracking_management/tracking/index") ?>" class="col-md-3 mb-4 stretch-card transparent">
                     <div class="card card-light-danger shadow">
                         <div class="card-body">
                             <p class="mb-4">Total Active Users</p>
@@ -162,6 +162,15 @@
                         <div class="card-body">
                             <p class="mb-4">Total Users</p>
                             <p class="fs-30 mb-2"><?= $total_user ?></p>
+                        </div>
+                    </div>
+                </a>
+            <?php } elseif ($this->session->userdata['vRoleCode'] == 'sub_admin') { ?>
+                <a href="<?= base_url("user_management/main_contractor/index") ?>" class="col-md-3 mb-4 stretch-card transparent">
+                    <div class="card card-light-danger shadow">
+                        <div class="card-body">
+                            <p class="mb-4">Total Main contractors</p>
+                            <p class="fs-30 mb-2"><?= $total_contractor ?></p>
                         </div>
                     </div>
                 </a>

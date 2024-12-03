@@ -27,7 +27,7 @@ if (stristr($_SERVER['HTTP_HOST'], 'localhost') || stristr($_SERVER['HTTP_HOST']
     $db['default']['hostname'] = 'localhost';
     $db['default']['username'] = 'root';
     $db['default']['password'] = '';
-    $db['default']['database'] = 'unabsent_live';
+    $db['default']['database'] = 'unabsent';
 } elseif (stristr($_SERVER['HTTP_HOST'], 'unabsent.com') || stristr($_SERVER['HTTP_HOST'], '35.154')) {
     $db['default']['hostname'] = 'localhost';
     $db['default']['username'] = 'unabsent';

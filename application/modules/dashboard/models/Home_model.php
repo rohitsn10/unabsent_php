@@ -34,6 +34,9 @@ class Home_model extends CI_Model
 		$this->db->where('rm.vRoleCode', 'main_contractor');
 		$this->db->where('um.eStatus', 'active');
 		$this->db->where('um.iRecDeleted <> 1');
+		if ($this->session->userdata['vRoleCode'] == 'sub_admin') {
+            $this->db->where('um.iAddedBy', $this->session->userdata['iUserId']);
+        }
 		return $this->db->count_all_results();
 	}
 

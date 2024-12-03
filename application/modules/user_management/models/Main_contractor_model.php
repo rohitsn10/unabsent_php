@@ -110,6 +110,9 @@ class Main_contractor_model extends CI_Model
         $this->db->select($this->columns_list);
         $this->db->where('u.iRecDeleted <> 1');
         $this->db->where('rm.vRoleCode', 'main_contractor');
+        if ($this->session->userdata['vRoleCode'] == 'sub_admin') {
+            $this->db->where('u.iAddedBy', $this->session->userdata['iUserId']);
+        }
 
         $this->db->from($this->table);
         $i = 0;
@@ -204,6 +207,9 @@ class Main_contractor_model extends CI_Model
         $this->applyJoins();
         $this->db->where('u.iRecDeleted <> 1');
         $this->db->where('rm.vRoleCode', 'main_contractor');
+        if ($this->session->userdata['vRoleCode'] == 'sub_admin') {
+            $this->db->where('u.iAddedBy', $this->session->userdata['iUserId']);
+        }
         return $this->db->count_all_results();
     }
 

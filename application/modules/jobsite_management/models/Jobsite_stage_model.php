@@ -91,7 +91,7 @@ class Jobsite_stage_model extends CI_Model
         $this->db->select($this->columns_list);
         $this->db->from($this->table);
         $this->db->where('iRecDeleted <> 1');
-        if ($this->session->userdata('vRoleCode') == 'superadmin') {
+        if ($this->session->userdata('vRoleCode') == 'superadmin' || $this->session->userdata('vRoleCode') == 'sub_admin') {
             $this->db->where("iAddedBy", 0);
         } elseif ($this->session->userdata('vRoleCode') == 'main_contractor') {
             $this->db->group_start();
