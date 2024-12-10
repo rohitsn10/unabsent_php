@@ -114,7 +114,7 @@ class Jobsite_wise_attendance_reports extends MX_Controller
                 'OutLocation' => $outLocation,
                 'fTotalHours' => $jobsite_wise_attendance_reports->fTotalHours,
                 'jobsite_names' => '<span class="text-primary fs-15" onclick="openFancyBox(\'' . $jobsite_url . '\', \'50%\', \'600px\')"  data-id="' . $this->general->encrypt($jobsite_wise_attendance_reports->iUserId) . '"> ' . ($jobsite_wise_attendance_reports->jobsiteCount == 0 || $jobsite_wise_attendance_reports->jobsiteCount == 1 ? $jobsite_wise_attendance_reports->jobsiteCount . ' Jobsite' : $jobsite_wise_attendance_reports->jobsiteCount . ' Jobsites') . '</span>',
-
+                'taken_by' => $jobsite_wise_attendance_reports->taken_by,
             ];
             $data[] = $row;
         }

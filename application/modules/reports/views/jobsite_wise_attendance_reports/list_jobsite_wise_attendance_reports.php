@@ -88,6 +88,7 @@
                             <th>Out Location</th>
                             <th>Total Working Hours</th>
                             <th>Assigned Jobsite</th>
+                            <th>Taken By</th>
                         </tr>
                     </thead>
                 </table>

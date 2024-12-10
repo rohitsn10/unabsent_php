@@ -71,6 +71,39 @@
     .form-control {
         position: relative;
     }
+
+    /* Ensuring footer doesn't overlap */
+    body,
+    html {
+        height: 100%;
+        margin: 0;
+    }
+
+    #xp-container {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        /* Ensure full height */
+    }
+
+    /* Main content area will grow and push the footer down */
+    .xp-rightbar {
+        flex-grow: 1;
+        /* Allow the content to take up remaining space */
+    }
+
+    /* Make the footer stick at the bottom if content is short */
+    .xp-footerbar {
+        position: relative;
+        /* Default position */
+        margin-top: 250px;
+        /* Pushes footer to the bottom of the container */
+    }
+
+    .footer {
+        position: relative;
+        bottom: 0;
+    }
 </style>
 
 <div class="row">
