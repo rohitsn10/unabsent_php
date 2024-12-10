@@ -84,7 +84,7 @@ class Role_model extends CI_Model
         $this->db->from($this->table);
         $this->db->where('iRecDeleted <> 1');
         if ($this->session->userdata('vRoleCode') == 'superadmin') {
-            $this->db->where_in('vRoleCode', ['main_contractor','sub_contractor','admin']);
+            $this->db->where_in('vRoleCode', ['main_contractor','sub_contractor','admin','sub_admin']);
         }
 
         $i = 0;

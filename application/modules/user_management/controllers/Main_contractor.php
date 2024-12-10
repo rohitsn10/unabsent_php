@@ -170,7 +170,7 @@ class Main_contractor extends MX_Controller
 			'iAddedBy' => isset($this->params_arr['iAddedBy']) ? $this->params_arr['iAddedBy'] : '',
 			'vPhoneCode' => isset($this->params_arr['vPhoneCode']) ? $this->params_arr['vPhoneCode'] : '',
 			'iServerUpTime' =>  isset($this->params_arr['iServerUpTime']) ? $this->params_arr['iServerUpTime'] : '',
-			'iDeviceResponseInterval' =>  isset($this->params_arr['iDeviceResponseInterval']) ? $this->params_arr['iDeviceResponseInterval'] * 60 : 60
+			// 'iDeviceResponseInterval' =>  isset($this->params_arr['iDeviceResponseInterval']) ? $this->params_arr['iDeviceResponseInterval'] * 60 : 60
 		];
 
 		$image = !empty($_FILES) ? $_FILES['vProfileImage'] : '';

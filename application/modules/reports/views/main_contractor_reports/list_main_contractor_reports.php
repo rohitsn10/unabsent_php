@@ -42,7 +42,7 @@
                             <th>Sr. No.</th>
                             <th>Full Name</th>
                             <th>Phone Number</th>
-                            <th>Number of Device</th>
+                            <!-- <th>Number of Device</th> -->
                             <th>Number of Jobsite</th>
                             <th>Number of User</th>
                             <th>Number of Sub-Contractor</th>

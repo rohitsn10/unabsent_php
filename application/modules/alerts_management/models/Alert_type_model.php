@@ -97,14 +97,14 @@ class Alert_type_model extends CI_Model
         $this->db->select($this->columns_list);
         $this->db->from($this->table);
         $this->db->where('iRecDeleted <> 1');
-        if($this->session->userdata('vRoleCode') == 'superadmin'){
+        if ($this->session->userdata('vRoleCode') == 'superadmin' || $this->session->userdata('vRoleCode') == 'sub_admin') {
             $this->db->where("iAddedBy", 0);
-        } elseif ($this->session->userdata('vRoleCode') == 'main_contractor'){
+        } elseif ($this->session->userdata('vRoleCode') == 'main_contractor') {
             $this->db->group_start();
             $this->db->or_where("iAddedBy", $this->session->userdata('iUserId'));
             $this->db->or_where("iAddedBy", 0);
             $this->db->group_end();
-        }else{
+        } else {
             $this->db->group_start();
             $this->db->or_where("iAddedBy", $this->session->userdata('iAddedBy'));
             $this->db->or_where("iAddedBy", $this->session->userdata('iUserId'));
@@ -184,7 +184,20 @@ class Alert_type_model extends CI_Model
     {
         $this->db->from($this->table);
         $this->db->where('iRecDeleted <> 1');
-        $this->db->where('iAddedBy', $this->session->userdata('iUserId'));
+        if ($this->session->userdata('vRoleCode') == 'superadmin' || $this->session->userdata('vRoleCode') == 'sub_admin') {
+            $this->db->where("iAddedBy", 0);
+        } elseif ($this->session->userdata('vRoleCode') == 'main_contractor') {
+            $this->db->group_start();
+            $this->db->or_where("iAddedBy", $this->session->userdata('iUserId'));
+            $this->db->or_where("iAddedBy", 0);
+            $this->db->group_end();
+        } else {
+            $this->db->group_start();
+            $this->db->or_where("iAddedBy", $this->session->userdata('iAddedBy'));
+            $this->db->or_where("iAddedBy", $this->session->userdata('iUserId'));
+            $this->db->or_where("iAddedBy", 0);
+            $this->db->group_end();
+        }
         return $this->db->count_all_results();
     }
 
@@ -248,7 +261,7 @@ class Alert_type_model extends CI_Model
     {
         $this->db->select('vAlertTypeName');
         $this->db->where('vAlertTypeName', $requestData['vAlertTypeName']);
-        $this->db->where('iAddedBy',$this->session->userdata('iUserId'));
+        $this->db->where('iAddedBy', $this->session->userdata('iUserId'));
         if (!empty($id) && $id != 0) {
             $this->db->where_not_in('iAlertTypeId', $id);
         }

@@ -78,7 +78,7 @@ class Main_contractor_reports extends MX_Controller
                 'serial' => $no,
                 'vFullName' => fill_empty(ucfirst($main_contractor_reports->vFullName)),
                 'vPhoneNumber' => formatPhoneNumber($main_contractor_reports->vPhoneNumber),
-                'iTrackingDeviceId' => '<span class="text-primary fs-15" onclick="openFancyBox(\'' . $device_url . '\', \'50%\', \'600px\')"  data-id="' . $this->general->encrypt($main_contractor_reports->iUserId) . '"> ' . $main_contractor_reports->devicecount . ' Devices</span>',
+                // 'iTrackingDeviceId' => '<span class="text-primary fs-15" onclick="openFancyBox(\'' . $device_url . '\', \'50%\', \'600px\')"  data-id="' . $this->general->encrypt($main_contractor_reports->iUserId) . '"> ' . $main_contractor_reports->devicecount . ' Devices</span>',
                 'jobsite' => '<span class="text-primary fs-15" onclick="openFancyBox(\'' . $jobsite_url . '\', \'50%\', \'600px\')"  data-id="' . $this->general->encrypt($main_contractor_reports->iUserId) . '"> ' . $main_contractor_reports->jobsitecount . ' Jobsite</span>',
                 'users' => '<span class="text-primary fs-15" onclick="openFancyBox(\'' . $user_url . '\', \'50%\', \'600px\')"  data-id="' . $this->general->encrypt($main_contractor_reports->iUserId) . '"> ' . $main_contractor_reports->userscount . ' Users</span>',
                 'subadmin' => '<span class="text-primary fs-15" onclick="openFancyBox(\'' . $sub_contractor_url . '\', \'50%\', \'600px\')" data-id="' . $this->general->encrypt($main_contractor_reports->iUserId) . '"> ' . $main_contractor_reports->subcontractorcount . ' Sub Contractor</span>',

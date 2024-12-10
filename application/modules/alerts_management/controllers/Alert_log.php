@@ -67,10 +67,11 @@ class Alert_log extends MX_Controller
 
         foreach ($list as $alert_log) {
             $no++;
+
             $row = [
 				'vFullName' => $alert_log->vFullName,
 				'vRoleName' => $alert_log->vRoleName,
-                'eStatus' => ucfirst($alert_log->eStatus),
+                'eStatus' => ($alert_log->eStatus == 'sent') ? 'sent' : '---',
 				'dtAddedDate' => display_date_time($alert_log->dtAddedDate),
             ];
             $data[] = $row;

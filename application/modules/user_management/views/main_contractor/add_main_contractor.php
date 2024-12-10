@@ -52,14 +52,14 @@
                         </select>
                     </div>
 
-                    <div class="form-group">
+                    <!-- <div class="form-group">
                         <label for="iDeviceResponseInterval" class="form-label">Device Response Interval <span style="color:red;">(This changes will be reflected after 24 hours) *</span></label>
                         <select name="iDeviceResponseInterval" id="iDeviceResponseInterval" class="form-control">
                             <?php for ($i = 1; $i <= 10; $i++) : ?>
                                 <option value="<?php echo $i; ?>" <?php echo isset($data['iDeviceResponseInterval']) ? is_selected($data['iDeviceResponseInterval'] / 60, $i) : ''; ?>><?php echo $i; ?> min</option>
                             <?php endfor; ?>
                         </select>
-                    </div>
+                    </div> -->
 
                 </div>
 

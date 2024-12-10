@@ -37,7 +37,8 @@ class Jobsite_wise_attendance_reports_model extends CI_Model
                                FROM jobsite j2 
                                WHERE FIND_IN_SET(u.iUserId, REPLACE(j2.vSupervisor, ' ', '')) 
                                   OR FIND_IN_SET(u.iUserId, REPLACE(j2.vWorker, ' ', ''))
-                              ) as jobsiteCount"
+                              ) as jobsiteCount",
+            "(SELECT um.vFullName FROM user_master um WHERE um.iUserId = a.iAddedBy) as taken_by"
 
         ];
 
@@ -163,8 +164,13 @@ class Jobsite_wise_attendance_reports_model extends CI_Model
                 "width" => "10%",
                 "className" => "text-center"
             ],
-
-
+            [
+                "data" => "taken_by",
+                "orderable" => false,
+                "searchable" => false,
+                "width" => "10%",
+                "className" => "text-center"
+            ],
         ];
         $columnsJson = json_encode($columns);
 
