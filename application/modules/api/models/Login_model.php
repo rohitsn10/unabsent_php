@@ -26,7 +26,7 @@ class Login_model extends CI_model
         $this->db->or_where('um.vPhoneNumber', $email);
         $this->db->group_end();
         $this->db->where('um.vPassword', $password);
-        $this->db->where_not_in('rm.vRoleCode','sub_contractor');
+        $this->db->where_not_in('rm.vRoleCode',['worker','superadmin','sub_contractor']);
         $this->db->where('um.iRecDeleted <> 1');
         $query = $this->db->get();
         return ($query->num_rows() <= 0) ? false : $query->row_array();

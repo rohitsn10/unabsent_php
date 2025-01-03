@@ -23,7 +23,7 @@ class Forgotpassword_model extends CI_model
 		$this->db->where('um.vEmailId', $email);
         $this->db->where('um.eStatus','active');
         $this->db->where('um.iRecDeleted <> 1');
-        $this->db->where_not_in('rm.vRoleCode',['worker','superadmin']);
+        $this->db->where_not_in('rm.vRoleCode',['worker','superadmin','sub_contractor']);
 		$query = $this->db->get();
 		return ($query->num_rows() <= 0) ? false : $query->row_array();
 	}

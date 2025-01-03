@@ -119,6 +119,8 @@
             return [year, month, day].join('-');
         };
 
+        var todayFormatted = formatDate(today);
+
         // Set the default values for start_date and end_date to empty
         $('#start_date').val('');
         $('#end_date').val('');
@@ -194,6 +196,10 @@
         //     return true;
         // }, "Start date and end date cannot be the same");
 
+        $.validator.addMethod("notToday", function(value, element) {
+            return value !== todayFormatted; // Ensure the end date is not today's date
+        }, "Cannot be today's date");
+
         $("#filter_form").validate({
             rules: {
                 range: {
@@ -203,12 +209,14 @@
                     required: function(element) {
                         return $('#range').val() === 'custom';
                     },
+                    notToday: true
                 },
                 end_date: {
                     required: function(element) {
                         return $('#range').val() === 'custom';
                     },
                     endDateAfterStartDate: true,
+                    notToday: true
                     // notEqualDates: true
                 },
             },
@@ -218,10 +226,12 @@
                 },
                 start_date: {
                     required: "Start date is required",
+                    notToday: "Start date cannot be today's date",
                 },
                 end_date: {
                     required: "End date is required",
                     endDateAfterStartDate: "End date must be after start date",
+                    notToday: "End date cannot be today's date",
                     // notEqualDates: "Start date and end date cannot be the same"
                 },
             },

@@ -27,7 +27,7 @@ class Verify_otp_model extends CI_model
         $this->db->group_end();
         $this->db->where('um.vMobileOtp', $otp);
         $this->db->where('um.iRecDeleted <> 1');
-        $this->db->where_not_in('rm.vRoleCode', ['worker', 'superadmin']);
+        $this->db->where_not_in('rm.vRoleCode',['worker','superadmin','sub_contractor']);
         $query = $this->db->get();
         return ($query->num_rows() <= 0) ? false : $query->row_array();
     }
